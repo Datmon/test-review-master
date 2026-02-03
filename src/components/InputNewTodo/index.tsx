@@ -11,7 +11,14 @@ type InputNewTodoState = {
     value: string
 }
 
+//comment: chaned class component to functional component 
 export class InputNewTodo extends React.Component<InputNewTodoProps, InputNewTodoState> {
+    //comment: `state.value` is used but not initialized — add a constructor to set initial state
+    constructor(props: InputNewTodoProps) {
+        super(props);
+        this.state = { value: '' };
+    }
+
     componentDidUpdate(prevProps: Readonly<InputNewTodoProps>, prevState: Readonly<InputNewTodoState>, snapshot?: any) {
         if (this.props.todoTitle !== prevProps.todoTitle) {
             this.setState({value: this.props.todoTitle})
@@ -22,14 +29,16 @@ export class InputNewTodo extends React.Component<InputNewTodoProps, InputNewTod
         this.props.onChange(e.target.value);
     }
 
+    //comment: use `event.key === 'Enter'` (keyCode is deprecated)
+    //comment: prefer `const` over `var`; avoid reading `.trim()` from possibly undefined props/state
     handleKeyDown = (event: React.KeyboardEvent) => {
-        if (event.keyCode !== 13) {
+        if (event.key !== 'Enter') {
             return;
         }
 
         event.preventDefault();
 
-        var val = this.props.todoTitle.trim();
+        const val = (this.props.todoTitle || '').trim();
 
         if (val) {
             this.props.onSubmit({

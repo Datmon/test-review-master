@@ -1,4 +1,5 @@
 import React from 'react';
+//comment: `logo` is imported but unused — remove the import or use the asset
 import logo from '../../logo.svg';
 import './App.css';
 import MainApp from '../MainApp';
@@ -9,7 +10,7 @@ import {
 function App() {
     const todos = useSelector((state: {list: { todos: any[] }}) => state.list.todos);
   return (
-      // туду лист для юзеров:
+      //comment: comment in Russian — keep comments in English for consistency
     <div className="App main">
       <header className="App-header">
         TODO list with users:
@@ -22,6 +23,8 @@ function App() {
               <a
                 href="https://example.org"
                 target="_blank"
+                //comment: external links with `target="_blank"` should include `rel="noopener noreferrer"` for security
+                rel="noopener noreferrer"
                 className={"App-footer-link"}
               >
                 All right reserved
